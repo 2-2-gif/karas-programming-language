@@ -33,6 +33,33 @@ Install **Karas** using `pip`:
 
 ```bash
 pip install karaslang
+cat << 'EOF' > "$PREFIX/bin/karas"
+#!/data/data/com.termux/files/usr/bin/python
+import sys
+from pathlib import Path
+
+interpreter_path = Path("/data/data/com.termux/files/usr/lib/python3.13/site-packages/interpreter.py")
+if not interpreter_path.exists():
+    interpreter_path = Path("/data/data/com.termux/files/home/interpreter.py")
+
+sys.path.insert(0, str(interpreter_path.parent))
+
+import interpreter as karas_interp
+
+interp = karas_interp.KarasInterpreter()
+
+args = sys.argv[1:]
+if not args:
+    karas_interp.repl(interp)
+elif args[0] == "run" and len(args) > 1:
+    interp.run_file(args[1])
+elif args[0].endswith(".kg"):
+    interp.run_file(args[0])
+else:
+    print("Usage: karas | karas run <file.kg> | karas <file.kg>")
+EOF
+chmod +x "$PREFIX/bin/karas"
+
 ```
 
 ### Running `.kg` Files and the REPL
