@@ -36,15 +36,8 @@ pip install karaslang
 cat << 'EOF' > "$PREFIX/bin/karas"
 #!/data/data/com.termux/files/usr/bin/python
 import sys
-from pathlib import Path
 
-interpreter_path = Path("/data/data/com.termux/files/usr/lib/python3.13/site-packages/interpreter.py")
-if not interpreter_path.exists():
-    interpreter_path = Path("/data/data/com.termux/files/home/interpreter.py")
-
-sys.path.insert(0, str(interpreter_path.parent))
-
-import interpreter as karas_interp
+from karaslang import interpreter as karas_interp
 
 interp = karas_interp.KarasInterpreter()
 
