@@ -1,35 +1,39 @@
-# Karas Programming Language
+# Karas Programming Language (`v1.1.6`)
 
-**Karas** is a custom programming language designed as a clean alternative to Python, featuring built-in mathematical and number-theory utilities (`mathutils`), indentation-based blocks (`def` / `function`, `if` / `else`, `while`), real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a static package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
+**Karas** is a lightweight, minimalist, and autonomous programming language (`.kg` files) designed as a direct, practical alternative to Python—built strictly on the Python standard library without corporate overhead or unnecessary bloat. It features built-in mathematical and number-theory utilities (`mathutils`), indentation-based blocks (`def` / `function`, `if` / `else`, `while`, `for`), `random` integration, file system helpers, real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a static package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
 
 ---
 
 ## Table of Contents
 
 1. [Getting Started](#getting-started)
-   - [Installation](#installation)
-   - [Running `.kg` Files and the REPL](#running-kg-files-and-the-repl)
-   - [Your First Karas Script](#your-first-karas-script)
+   * [Installation](#installation)
+   * [Running `.kg` Files and the REPL](#running-kg-files-and-the-repl)
+   * [Your First Karas Script](#your-first-karas-script)
 2. [Language Syntax & Interpreter Behavior](#language-syntax--interpreter-behavior)
-   - [Variables & Expressions](#variables--expressions)
-   - [Functions (`def` and `function`)](#functions-def-and-function)
-   - [Conditionals and Loops (`if` / `else`, `while`)](#conditionals-and-loops-if--else-while)
-   - [Built-in Math & `mathutils` Functions](#built-in-math--mathutils-functions)
+   * [Variables & Expressions](#variables--expressions)
+   * [Functions (`def` and `function`)](#functions-def-and-function)
+   * [Conditionals and Loops (`if` / `else`, `while`, `for`)](#conditionals-and-loops-if--else-while-for)
+   * [File System Utilities](#file-system-utilities)
+   * [Randomness (`random`)](#randomness-random)
+   * [Built-in Math & `mathutils` Functions](#built-in-math--mathutils-functions)
 3. [Graphics & Rotational Pathing (`grf` & `Scelastapa`)](#graphics--rotational-pathing-grf--scelastapa)
-   - [`grf(expr)`](#grfexpr)
-   - [`Scelastapa(x, y)`](#scelastapax-y)
+   * [`grf(expr)`](#grfexpr)
+   * [`Scelastapa(x, y)`](#scelastapax-y)
 4. [Package Management (`karas install` & KLUOL)](#package-management-karas-install--kluol)
-   - [Registry Status](#registry-status)
-   - [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
-   - [Installing Packages](#installing-packages)
-   - [Publishing a Package](#publishing-a-package)
+   * [Registry Status](#registry-status)
+   * [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
+   * [Installing Packages](#installing-packages)
+   * [Publishing a Package](#publishing-a-package)
+5. [Changelog (`1.0.3` → `1.1.6`)](#changelog-103--116)
+
 ---
 
 ## Getting Started
 
 ### Installation
 
-Install **Karas** using `pip`:
+Install **Karas** using `pip` and set up the `karas` command wrapper in Termux:
 
 ```bash
 pip install karaslang
@@ -43,12 +47,11 @@ if not interpreter_path.exists():
     interpreter_path = Path("/data/data/com.termux/files/home/interpreter.py")
 
 sys.path.insert(0, str(interpreter_path.parent))
-
 import interpreter as karas_interp
 
-interp = karas_interp.KarasInterpreter()
-
+interp = karas_interp.Karas()
 args = sys.argv[1:]
+
 if not args:
     karas_interp.repl(interp)
 elif args[0] == "run" and len(args) > 1:
@@ -59,7 +62,6 @@ else:
     print("Usage: karas | karas run <file.kg> | karas <file.kg>")
 EOF
 chmod +x "$PREFIX/bin/karas"
-
 ```
 
 ### Running `.kg` Files and the REPL
@@ -67,8 +69,12 @@ chmod +x "$PREFIX/bin/karas"
 Karas uses `.kg` as its standard script and module file extension and supports both file execution and an interactive REPL:
 
 ```bash
+# Start interactive REPL
+karas
+
 # Run a Karas program file
 karas run {name}.kg
+karas {name}.kg
 ```
 
 Inside the REPL, type `exit` to quit.
@@ -77,11 +83,12 @@ Inside the REPL, type `exit` to quit.
 
 Create a file named `hello.kg`:
 
-```karas
+```text
 # Basic variables, mathutils, and output
 n = 10
 print(gauss_sum(n))
 print(fibonacci(8))
+print()
 ```
 
 Run it with:
@@ -98,19 +105,19 @@ karas run hello.kg
 
 Assign values directly using `=`:
 
-```karas
+```text
 radius = 5
 area = pi * radius ** 2
 print(area)
 ```
 
-In expressions, a digit or `)` immediately followed by `x` is normalized to multiply by `x` (for example, `2x` is evaluated as `2*x`). A `time` variable is also updated automatically with elapsed runtime in seconds.
+In expressions, a digit or `)` immediately followed by `x` is normalized to multiply by `x` (for example, `2x` is evaluated as `2*x`). A `time` variable is also updated automatically with elapsed runtime in seconds. Empty `print()` calls are supported cleanly alongside evaluated expressions.
 
 ### Functions (`def` and `function`)
 
 Functions can be declared using either `def` or `function` with indentation-delimited bodies and `return`:
 
-```karas
+```text
 def add_ten(val):
     return val + 10
 
@@ -122,11 +129,11 @@ print(add_ten(5))
 print(double_it(7))
 ```
 
-### Conditionals and Loops (`if` / `else`, `while`)
+### Conditionals and Loops (`if` / `else`, `while`, `for`)
 
-Use indentation to define `if` / `else` branches and `while` loops:
+Use indentation to define `if` / `else` branches, `while` loops, and `for ... in ...` loops:
 
-```karas
+```text
 count = 3
 while count > 0:
     print(count)
@@ -136,15 +143,32 @@ if count == 0:
     print("done")
 else:
     print("remaining")
+
+for item in range(3):
+    print(item)
 ```
+
+### File System Utilities
+
+Built-in file helpers allow reading, writing, appending, and checking files directly in `.kg` scripts:
+
+* `read_file(path)`
+* `write_file(path, text)`
+* `append_file(path, text)`
+* `file_exists(path)`
+
+### Randomness (`random`)
+
+Public functions from Python's `random` module are exposed directly in the interpreter environment alongside `random`.
 
 ### Built-in Math & `mathutils` Functions
 
-The interpreter exposes standard `math` functions (`sin`, `cos`, `pi`, `exp`, `floor`, etc.), `abs`, `min`, `max`, `list`, and `mathutils` helpers:
+The interpreter exposes standard `math` functions (`sin`, `cos`, `pi`, `exp`, `floor`, `gcd`, etc.), built-ins (`abs`, `min`, `max`, `list`, `len`, `range`, `round`, `str`, `int`, `float`), and `mathutils` helpers:
 
-- **Sequences & Ranges:** `gauss_sum(a)`, `counter(a, b)`, `countdown(a, b)`, `fibonacci(n)`
-- **Primes & Factors:** `isprime(a)`, `isprime_bool(a)`, `primes_up_to(n)`, `primes_between(a, b)`, `nth_prime(n)`, `prime_factors(n)`, `divisors(n)`, `gcd(a, b)`, `scd(a, b)`
-- **Parity, Palindromes & Digits:** `is_even(a)`, `is_odd(a)`, `factorial(x)`, `is_palindrome_num(n)`, `convert_to_palindrome(n, max_iter=1000)`, `digital_root(n)`, `is_armstrong(n)`, `g(x)`
+* **Sequences & Ranges:** `gauss_sum(a)`, `counter(a, b)`, `countdown(a, b)`, `fibonacci(n)`
+* **Primes & Factors:** `isprime(a)` (renamed from `isprime_bool`; `isprime` and `gcd` are removed from `mathutils` while `gcd` remains available via `math`), `primes_up_to(n)`, `primes_between(a, b)`, `nth_prime(n)`, `prime_factors(n)`, `divisors(n)`, `scd(a, b)`
+* **Calculus & Point Counting:** `integrate_trap(fn, a, b, n=1000)`, `f2(t, x)`, `factorial(x)`, `g(x)` (computes the number of points needed to draw `x` using the `0`–`10` lookup table and recursion for values greater than `10` or negative values)
+* **Parity, Palindromes & Digits:** `is_even(a)`, `is_odd(a)`, `is_palindrome_num(n)`, `convert_to_palindrome(n, max_iter=1000)`, `digital_root(n)`, `is_armstrong(n)`
 
 ---
 
@@ -156,15 +180,15 @@ When a script includes `grf(...)` or `Scelastapa(x, y)`, the interpreter opens a
 
 Plots an expression evaluated across `x` in real time:
 
-```karas
-grf(sin(x))
+```text
+grf(sin(2x))
 ```
 
 ### `Scelastapa(x, y)`
 
 Renders an orbiting point around the evaluated `(x, y)` anchor using `time`:
 
-```karas
+```text
 Scelastapa(0, 0)
 ```
 
@@ -174,8 +198,8 @@ Scelastapa(0, 0)
 
 Karas packages are distributed via **KLUOL** (*Karas Language Upload of Libraries*), hosted on GitHub Pages at:
 
-- **Registry URL:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/`
-- **Index File:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/index.json`
+* **Registry URL:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/`
+* **Index File:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/index.json`
 
 ### Registry Status
 
@@ -183,9 +207,9 @@ Karas packages are distributed via **KLUOL** (*Karas Language Upload of Librarie
 
 ### How `.kg` Packages & `pkgs/` Work
 
-- Packages are `.kg` files stored in the `pkgs/` directory.
-- `index.json` maps package names to their `.kg` file paths and SHA-256 checksums.
-- Downloaded packages are verified against their SHA-256 hash and stored in `pkgs/<package_name>.kg`.
+* Packages are `.kg` files stored in the `pkgs/` directory.
+* `index.json` maps package names to their `.kg` file paths and SHA-256 checksums.
+* Downloaded packages are verified against their SHA-256 hash and stored in `pkgs/<package_name>.kg`.
 
 ### Installing Packages
 
@@ -197,8 +221,8 @@ karas install <package_name>
 
 Common flags:
 
-- `--force` — Overwrite an existing file in `pkgs/`.
-- `--pkgs-dir <path>` — Target a custom local directory instead of `pkgs/`.
+* `--force` — Overwrite an existing file in `pkgs/`.
+* `--pkgs-dir <path>` — Target a custom local directory instead of `pkgs/`.
 
 ### Publishing a Package
 
@@ -208,4 +232,7 @@ Common flags:
 
 ---
 
-The Karas programming language uses an interpreter.
+## Changelog (`1.0.0` → `1.1.6`)
+
+* **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
+* **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
