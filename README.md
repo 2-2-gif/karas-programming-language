@@ -25,7 +25,7 @@
    * [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
    * [Installing Packages](#installing-packages)
    * [Publishing a Package](#publishing-a-package)
-5. [Changelog (`1.0.3` → `1.1.6`)](#changelog-103--116)
+5. [Changelog (`1.0.0` → `1.1.6`)](#changelog-100--116)
 
 ---
 
@@ -74,6 +74,9 @@ karas
 
 # Run a Karas program file
 karas run {name}.kg
+```
+or
+```bash
 karas {name}.kg
 ```
 
@@ -95,6 +98,10 @@ Run it with:
 
 ```bash
 karas run hello.kg
+```
+or
+```bash
+karas hello.kg
 ```
 
 ---
