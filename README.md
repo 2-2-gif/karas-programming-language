@@ -257,4 +257,4 @@ Common flags:
 
 Official releases, archives, and builds for **Karas** are hosted on GitHub Releases:
 
-* **Releases:** [https://github.com/2-2-gif/karas-programming-language/releases](Releases Link)
+* **Releases:** Releases at: [Releases Link](https://github.com/2-2-gif/karas-programming-language/releases)
