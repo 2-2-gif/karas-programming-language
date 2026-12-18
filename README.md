@@ -1,6 +1,6 @@
-# Karas Programming Language (`v1.1.8`)
+# Karas Programming Language (`v1.2.0`)
 
-**Karas** is a lightweight, minimalist, and autonomous programming language (`.kg` files) designed as a direct, practical alternative to Python—built strictly on the Python standard library without corporate overhead or unnecessary bloat. It features built-in mathematical and number-theory utilities (`mathutils`), indentation-based blocks (`def` / `function`, `if` / `else`, `while`, `for`), `random` integration, file system helpers, real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a static package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
+**Karas** is a lightweight, minimalist, and autonomous programming language (`.kg` files) designed as a direct, practical alternative to Python—built strictly on the Python standard library without corporate overhead or unnecessary bloat. It features built-in mathematical and number-theory utilities (`mathutils`), brace/indentation-delimited blocks (`def` / `function`, `if` / `else`, `while`, `for`), `random` integration, file system helpers, real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a sovereign package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
 
 ---
 
@@ -25,7 +25,8 @@
    * [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
    * [Installing Packages](#installing-packages)
    * [Publishing a Package](#publishing-a-package)
-5. [Changelog (`1.0.0` → `1.1.8`)](#changelog-100--118)
+5. [Changelog (`1.0.0` → `1.2.0`)](#changelog-100--120)
+6. [Releases & Downloads](#releases--downloads)
 
 ---
 
@@ -122,7 +123,7 @@ In expressions, a digit or `)` immediately followed by `x` is normalized to mult
 
 ### Functions (`def` and `function`)
 
-Functions can be declared using either `def` or `function` with indentation-delimited bodies and `return`:
+Functions can be declared using either `def` or `function` with brace-delimited bodies and `return`:
 
 ```text
 def add_ten(val) {
@@ -138,7 +139,7 @@ print(double_it(7))
 
 ### Conditionals and Loops (`if` / `else`, `while`, `for`)
 
-Use indentation to define `if` / `else` branches, `while` loops, and `for ... in ...` loops:
+Use `{}` blocks to define `if` / `else` branches, `while` loops, and `for ... in ...` loops:
 
 ```text
 count = 3
@@ -205,24 +206,24 @@ Scelastapa(0, 0)
 
 ## Package Management (`karas install` & KLUOL)
 
-Karas packages are distributed via **KLUOL** (*Karas Language Upload of Libraries*), hosted on GitHub Pages at:
+Karas packages are distributed via **KLUOL** (*Karas Language Upload of Libraries*), the official self-governed registry for Karas:
 
 * **Registry URL:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/`
 * **Index File:** `https://2-2-gif.github.io/kluol-this-is-Not-all-of-name/index.json`
 
 ### Registry Status
 
-> **Note:** No packages have been published to KLUOL yet. The registry index starts empty, and the `karas install` workflow is ready for initial `.kg` libraries.
+> **Note:** KLUOL starts empty and serves as the official index and verification layer for `.kg` libraries.
 
 ### How `.kg` Packages & `pkgs/` Work
 
-* Packages are `.kg` files stored in the `pkgs/` directory.
-* `index.json` maps package names to their `.kg` file paths and SHA-256 checksums.
-* Downloaded packages are verified against their SHA-256 hash and stored in `pkgs/<package_name>.kg`.
+* Packages are `.kg` files stored in `pkgs/` with local archive history in `pkgs/.archive/`.
+* `index.json` and `manifest.json` track package metadata and `SHA-512` integrity digests.
+* Downloaded packages are verified against their `SHA-512` digest before installation into `~/.karas/pkgs/`.
 
 ### Installing Packages
 
-Install a package from the registry into `pkgs/`:
+Install a package from the registry:
 
 ```bash
 karas install <package_name>
@@ -230,19 +231,30 @@ karas install <package_name>
 
 Common flags:
 
-* `--force` — Overwrite an existing file in `pkgs/`.
-* `--pkgs-dir <path>` — Target a custom local directory instead of `pkgs/`.
+* `--version <ver>` — Install a specific version from history.
+* `--sha512 <digest>` — Require an exact `SHA-512` digest.
+* `--list-history` — Print available history entries and exit.
+* `--root <path>` — Target a custom installation root.
 
 ### Publishing a Package
 
 1. Create a `.kg` library file.
-2. Place it inside `pkgs/` in the KLUOL registry repository.
-3. Push to GitHub so `watch_pkgs.py` updates `index.json` and GitHub Pages serves the updated files.
+2. Publish it through the KLUOL interface or place it in `pkgs/`.
+3. Rebuild the index (`karas index --karas-version 1.2.0`) so `index.json` and `manifest.json` reflect the updated `SHA-512` digests.
 
 ---
 
-## Changelog (`1.0.0` → `1.1.8`)
+## Changelog (`1.0.0` → `1.2.0`)
 
-* **`v1.1.8`:** {} Instead of Tabs for easy write
+* **`v1.2.0`:** Aligned CLI (`karas`) with KLUOL `v1.2.0` (`--version`, `--sha512`, `--list-history`, `--max-history`), linked official GitHub Releases in documentation, and updated README metadata.
+* **`v1.1.8`:** `{}` instead of tabs for easy writing.
 * **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
 * **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
+
+---
+
+## Releases & Downloads
+
+Official releases, archives, and builds for **Karas** are hosted on GitHub Releases:
+
+* **Releases:** [https://github.com/2-2-gif/karas-programming-language/releases](Releases Link)
