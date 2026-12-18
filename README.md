@@ -1,4 +1,4 @@
-# Karas Programming Language (`v1.1.6`)
+# Karas Programming Language (`v1.1.7`)
 
 **Karas** is a lightweight, minimalist, and autonomous programming language (`.kg` files) designed as a direct, practical alternative to Python—built strictly on the Python standard library without corporate overhead or unnecessary bloat. It features built-in mathematical and number-theory utilities (`mathutils`), indentation-based blocks (`def` / `function`, `if` / `else`, `while`, `for`), `random` integration, file system helpers, real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a static package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
 
@@ -25,7 +25,7 @@
    * [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
    * [Installing Packages](#installing-packages)
    * [Publishing a Package](#publishing-a-package)
-5. [Changelog (`1.0.0` → `1.1.6`)](#changelog-100--116)
+5. [Changelog (`1.0.0` → `1.1.7`)](#changelog-100--117)
 
 ---
 
@@ -239,7 +239,7 @@ Common flags:
 
 ---
 
-## Changelog (`1.0.0` → `1.1.6`)
+## Changelog (`1.0.0` → `1.1.7`)
 
 * **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
 * **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
