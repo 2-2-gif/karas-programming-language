@@ -37,11 +37,23 @@
 Install **Karas** using `pip` and set up the `karas` command wrapper in Termux:
 
 ```bash
-pip install karaslang
+python -m pip install /path/to/karaslang-x.x.x-py3-none-any.whl
 cat << 'EOF' > "$PREFIX/bin/karas"
 #!/data/data/com.termux/files/usr/bin/python
 import sys
 from pathlib import Path
+
+args = sys.argv[1:]
+
+# Subcommands belonging to KLUOL registry CLI
+if args and args[0] in {"index", "install"}:
+    kluol_dir = Path("/data/data/com.termux/files/home/kluol")
+    if not kluol_dir.exists():
+        kluol_dir = Path.cwd()
+    sys.path.insert(0, str(kluol_dir))
+    import cli as kluol_cli
+    kluol_cli.main()
+    sys.exit(0)
 
 interpreter_path = Path("/data/data/com.termux/files/usr/lib/python3.13/site-packages/interpreter.py")
 if not interpreter_path.exists():
@@ -51,7 +63,6 @@ sys.path.insert(0, str(interpreter_path.parent))
 import interpreter as karas_interp
 
 interp = karas_interp.Karas()
-args = sys.argv[1:]
 
 if not args:
     karas_interp.repl(interp)
@@ -60,7 +71,7 @@ elif args[0] == "run" and len(args) > 1:
 elif args[0].endswith(".kg"):
     interp.run_file(args[0])
 else:
-    print("Usage: karas | karas run <file.kg> | karas <file.kg>")
+    print("Usage: karas | karas run <file.kg> | karas <file.kg> | karas index ... | karas install ...")
 EOF
 chmod +x "$PREFIX/bin/karas"
 ```
