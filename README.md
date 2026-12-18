@@ -243,6 +243,6 @@ Common flags:
 
 ## Changelog (`1.0.0` → `1.1.8`)
 
-* **`v1.1.8`:** {} Instead of Tabs for easy write**
+* **`v1.1.8`:** {} Instead of Tabs for easy write
 * **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
 * **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
