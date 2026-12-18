@@ -125,13 +125,13 @@ In expressions, a digit or `)` immediately followed by `x` is normalized to mult
 Functions can be declared using either `def` or `function` with indentation-delimited bodies and `return`:
 
 ```text
-def add_ten(val):
+def add_ten(val) {
     return val + 10
-
-function double_it(val):
+}
+function double_it(val) {
     res = val * 2
     return res
-
+}
 print(add_ten(5))
 print(double_it(7))
 ```
@@ -142,17 +142,19 @@ Use indentation to define `if` / `else` branches, `while` loops, and `for ... in
 
 ```text
 count = 3
-while count > 0:
+while count > 0 {
     print(count)
     count = count - 1
-
-if count == 0:
+}
+if count == 0 {
     print("done")
-else:
+}
+else {
     print("remaining")
-
-for item in range(3):
+}
+for item in range(3) {
     print(item)
+}
 ```
 
 ### File System Utilities
@@ -241,5 +243,6 @@ Common flags:
 
 ## Changelog (`1.0.0` → `1.1.7`)
 
+* **`v1.1.8`:** {} Instead of Tabs for easy write**
 * **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
 * **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
