@@ -45,12 +45,17 @@ from pathlib import Path
 
 args = sys.argv[1:]
 
-# Subcommands belonging to KLUOL registry CLI
 if args and args[0] in {"index", "install"}:
-    kluol_dir = Path("/data/data/com.termux/files/home/kluol")
-    if not kluol_dir.exists():
-        kluol_dir = Path.cwd()
-    sys.path.insert(0, str(kluol_dir))
+    candidate_dirs = [
+        Path.cwd(),
+        Path("/data/data/com.termux/files/home/kluol-this-is-Not-all-of-name"),
+        Path("/data/data/com.termux/files/home/kluol"),
+        Path("/data/data/com.termux/files/usr/lib/python3.13/site-packages"),
+    ]
+    for d in candidate_dirs:
+        if (d / "cli.py").exists():
+            sys.path.insert(0, str(d))
+            break
     import cli as kluol_cli
     kluol_cli.main()
     sys.exit(0)
