@@ -1,4 +1,4 @@
-# Karas Programming Language (`v1.2.0`)
+# Karas Programming Language (`v1.2.4`)
 
 **Karas** is a lightweight, minimalist, and autonomous programming language (`.kg` files) designed as a direct, practical alternative to Python—built strictly on the Python standard library without corporate overhead or unnecessary bloat. It features built-in mathematical and number-theory utilities (`mathutils`), brace/indentation-delimited blocks (`def` / `function`, `if` / `else`, `while`, `for`), `random` integration, file system helpers, real-time `tkinter` graph rendering (`grf(...)`), rotational pathing (`Scelastapa(x, y)`), and a sovereign package ecosystem (**KLUOL** — *Karas Language Upload of Libraries*).
 
@@ -25,7 +25,7 @@
    * [How `.kg` Packages & `pkgs/` Work](#how-kg-packages--pkgs-work)
    * [Installing Packages](#installing-packages)
    * [Publishing a Package](#publishing-a-package)
-5. [Changelog (`1.0.0` → `1.2.0`)](#changelog-100--120)
+5. [Changelog (`1.0.0` → `1.2.4`)](#changelog-100--124)
 6. [Releases & Downloads](#releases--downloads)
 
 ---
@@ -229,7 +229,7 @@ Karas packages are distributed via **KLUOL** (*Karas Language Upload of Librarie
 
 ### Registry Status
 
-> **Note:** KLUOL starts empty and serves as the official index and verification layer for `.kg` libraries.
+> **Note:** KLUOL starts empty and serves as the official index and verification layer for `.kg` libraries. The web interface (`index.html`) is strictly read-only (registry viewer and local `.kg` generator) with zero browser tokens or direct write requests.
 
 ### How `.kg` Packages & `pkgs/` Work
 
@@ -254,14 +254,21 @@ Common flags:
 
 ### Publishing a Package
 
-1. Create a `.kg` library file.
-2. Publish it through the KLUOL interface or place it in `pkgs/`.
-3. Rebuild the index (`karas index --karas-version 1.2.0`) so `index.json` and `manifest.json` reflect the updated `SHA-512` digests.
+KLUOL uses a **dual-track, zero-browser-token publishing model** so `sync_pkgs.yml` remains the immutable gatekeeper without exposing secrets in `index.html` or storing long-lived PATs on devices:
+
+1. **Official Maintainer Track (GitHub App / Termux or Direct Edit):**
+   * Create a `.kg` library file.
+   * Publish via a **GitHub App** script in Termux (signing a short-lived JWT to mint hourly installation tokens—or using `git push` / GitHub editor on `pkgs/<name>.kg`), keeping `App ID`, `Installation ID`, and the `.pem` key outside the repository.
+   * `sync_pkgs.yml` validates the package, computes `SHA-512`, archives prior versions in `pkgs/.archive/`, and updates `index.json` and `manifest.json` (or run `karas index --karas-version 1.2.4` locally when rebuilding metadata).
+2. **Community Contributor Track (No Maintainer Token Required):**
+   * Fork the registry and submit a **Pull Request** adding `pkgs/<name>.kg` (or publish the `.kg` file on the contributor's own repository/account for maintainer review and inclusion).
+   * Automated PR checks verify formatting and `SHA-512` integrity before merging into `main`, where `sync_pkgs.yml` seals the official registry entry.
 
 ---
 
-## Changelog (`1.0.0` → `1.2.0`)
+## Changelog (`1.0.0` → `1.2.4`)
 
+* **`v1.2.4`:** Updated README metadata to `v1.2.4` and documented the dual-track KLUOL publishing flow (GitHub App short-lived tokens for maintainers and Fork/PR verification for contributors, keeping `index.html` read-only).
 * **`v1.2.0`:** Aligned CLI (`karas`) with KLUOL `v1.2.0` (`--version`, `--sha512`, `--list-history`, `--max-history`), linked official GitHub Releases in documentation, and updated README metadata.
 * **`v1.1.8`:** `{}` instead of tabs for easy writing.
 * **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
