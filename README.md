@@ -270,9 +270,9 @@ KLUOL uses a **dual-track, zero-browser-token publishing model** so `sync_pkgs.y
 
 * **`v1.2.4`:** Updated README metadata to `v1.2.4` and documented the dual-track KLUOL publishing flow (GitHub App short-lived tokens for maintainers and Fork/PR verification for contributors, keeping `index.html` read-only).
 * **`v1.2.0`:** Aligned CLI (`karas`) with KLUOL `v1.2.0` (`--version`, `--sha512`, `--list-history`, `--max-history`), linked official GitHub Releases in documentation, and updated README metadata.
-* **`v1.1.8`:** `{}` instead of tabs for easy writing.
-* **`v1.1.6`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
-* **`v1.1.4`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
+* **`v1.1.4`:** `{}` instead of tabs for easy writing.
+* **`v1.1.2`:** Refined indentation handling, supported empty `print()` calls cleanly, and trimmed interpreter size to ~`7.58 KB` (down from `8.02 KB` in `v1.0.3`).
+* **`v1.1.0`:** Added `for` loops, file system helpers (`read_file`, `write_file`, `append_file`, `file_exists`), and `random` integration; updated `mathutils` by removing `isprime` and `gcd` from `mathutils` and renaming `isprime_bool` to `isprime`.
 
 ---
 
